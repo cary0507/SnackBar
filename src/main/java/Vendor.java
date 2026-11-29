@@ -10,6 +10,7 @@ public class Vendor {
     private int stockCount;
     private int depositCent;
     private int change;
+    private static double totalSales = 0.0f;
 
     //  Constructor
     //  Parameters:
@@ -18,6 +19,10 @@ public class Vendor {
     public Vendor(int price, int stockCount) {
         this.price = price;
         this.stockCount = stockCount;
+    }
+
+    public static double getTotalSales() {
+        return totalSales;
     }
 
     //  Sets the quantity of items in stock.
@@ -72,6 +77,8 @@ public class Vendor {
             stockCount--;  // Sold
             // Calculate the change
             change = depositCent - price;
+            // Convert cents to dollar, and add to total sales
+            totalSales += price / 100.0;  // 1 cent = 1/100 dollar
             sold = true;
         } else {
             change = depositCent;  // Refund

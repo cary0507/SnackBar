@@ -50,12 +50,12 @@ public class SnackBar extends JFrame
         String word = new String(password.getPassword());
         password.setText("");
         if (MY_PASSWORD.equals(word)) {
-            // double amt = Vendor.getTotalSales();
+            double amt = Vendor.getTotalSales();
             machine1.reload();
             machine2.reload();
             machine3.reload();
             JOptionPane.showMessageDialog(null,
-                    // String.format("Total sales: $%.2f\n", amt) +
+                    String.format("Total sales: $%.2f\n", amt) +
                     "Machines reloaded",
                     "Service", JOptionPane.INFORMATION_MESSAGE);
         } else {
